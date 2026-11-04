@@ -116,7 +116,7 @@ File:
 src/vision/image_processor.py
 
 Tasks:
-- [ ] Create the image_processor.py file.
+- [x] Create the image_processor.py file.
 - [ ] Implement image loading using cv2.imread().
 - [ ] Validate whether the image exists.
 - [ ] Handle invalid image formats.
