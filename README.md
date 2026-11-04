@@ -615,7 +615,7 @@ The completed system should support:
 ---
 
 # 7. Project Folder Structure
-
+```
 SmartGate/
 │
 ├── src/
@@ -661,8 +661,7 @@ SmartGate/
 ├── requirements.txt
 ├── README.md
 └── .gitignore
-
-
+```
 ---
 
 # 8. Development Rules
