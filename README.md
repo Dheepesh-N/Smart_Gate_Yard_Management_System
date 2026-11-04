@@ -73,23 +73,20 @@ SmartGate provides an integrated solution using:
 
 ## 4. System Architecture
 
-Truck Image
-↓
-Image Processing (OpenCV)
-↓
-License Plate Detection (YOLO)
-↓
-Plate Region Extraction
-↓
-Text Recognition (EasyOCR)
-↓
-FastAPI Backend
-↓
-Vehicle & Shipment Verification
-↓
-MySQL Database
-↓
-Yard Management Dashboard
+## System Workflow
+
+```mermaid
+flowchart TD
+    A[Truck Image] --> B[Image Processing - OpenCV]
+    B --> C[License Plate Detection - YOLO]
+    C --> D[Plate Region Extraction]
+    D --> E[Text Recognition - EasyOCR]
+    E --> F[FastAPI Backend]
+    F --> G[Vehicle and Shipment Verification]
+    G --> H[(MySQL Database)]
+    H --> I[Yard Management Dashboard]
+```
+
 ---
 
 # 5. DEVELOPMENT ROADMAP
