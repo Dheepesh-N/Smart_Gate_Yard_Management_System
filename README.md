@@ -117,11 +117,11 @@ src/vision/image_processor.py
 
 Tasks:
 - [x] Create the image_processor.py file.
-- [ ] Implement image loading using cv2.imread().
-- [ ] Validate whether the image exists.
-- [ ] Handle invalid image formats.
-- [ ] Display the original truck image.
-- [ ] Print image dimensions and channels.
+- [x] Implement image loading using cv2.imread().
+- [x] Validate whether the image exists.
+- [x] Handle invalid image formats.
+- [x] Display the original truck image.
+- [x] Print image dimensions and channels.
 
 Expected Output:
 Successfully load and display a truck image.
