@@ -59,7 +59,7 @@ SmartGate provides an integrated solution using:
 | Python | Main programming language |
 | OpenCV | Image processing |
 | YOLO | License plate detection |
-| EasyOCR | Text extraction |
+| PaddleOCR | Text extraction |
 | PyTorch | Deep learning inference |
 | NumPy | Image data processing |
 | FastAPI | Backend REST APIs |
@@ -136,12 +136,12 @@ File:
 src/vision/image_processor.py
 
 Tasks:
-- [ ] Understand image representation using NumPy.
-- [ ] Extract image height and width.
-- [ ] Understand BGR color channels.
-- [ ] Implement image resizing.
-- [ ] Implement image cropping.
-- [ ] Save processed images.
+- [X] Understand image representation using NumPy.
+- [X] Extract image height and width.
+- [X] Understand BGR color channels.
+- [X] Implement image resizing.
+- [X] Implement image cropping.
+- [X] Save processed images.
 
 Expected Output:
 Resized and cropped truck images.
@@ -152,11 +152,11 @@ File:
 src/vision/image_processor.py
 
 Tasks:
-- [ ] Convert BGR images into RGB.
-- [ ] Convert color images into grayscale.
-- [ ] Understand image channels.
-- [ ] Save grayscale images.
-- [ ] Compare original and grayscale images.
+- [X] Convert BGR images into RGB.
+- [X] Convert color images into grayscale.
+- [X] Understand image channels.
+- [X] Save grayscale images.
+- [X] Compare original and grayscale images.
 
 Expected Output:
 Original, RGB and grayscale images.
@@ -167,12 +167,12 @@ File:
 src/vision/image_processor.py
 
 Tasks:
-- [ ] Implement Gaussian Blur.
-- [ ] Understand image noise.
-- [ ] Apply noise reduction.
-- [ ] Implement CLAHE.
-- [ ] Apply adaptive thresholding.
-- [ ] Compare enhanced images.
+- [X] Implement Gaussian Blur.
+- [X] Understand image noise.
+- [X] Apply noise reduction.
+- [X] Implement CLAHE.
+- [X] Apply adaptive thresholding.
+- [X] Compare enhanced images.
 
 Expected Output:
 Enhanced license plate images.
@@ -183,11 +183,11 @@ File:
 src/vision/image_processor.py
 
 Tasks:
-- [ ] Implement Canny edge detection.
-- [ ] Understand image gradients.
-- [ ] Apply morphological operations.
-- [ ] Identify object boundaries.
-- [ ] Save edge detection output.
+- [X] Implement Canny edge detection.
+- [X] Understand image gradients.
+- [X] Apply morphological operations.
+- [X] Identify object boundaries.
+- [X] Save edge detection output.
 
 Expected Output:
 Edge-detected truck images.
@@ -198,12 +198,12 @@ File:
 src/vision/image_processor.py
 
 Tasks:
-- [ ] Implement contour detection.
-- [ ] Find rectangular regions.
-- [ ] Calculate contour area.
-- [ ] Calculate aspect ratios.
-- [ ] Filter potential license plate regions.
-- [ ] Draw bounding boxes.
+- [X] Implement contour detection.
+- [X] Find rectangular regions.
+- [X] Calculate contour area.
+- [X] Calculate aspect ratios.
+- [X] Filter potential license plate regions.
+- [X] Draw bounding boxes.
 
 Expected Output:
 Potential license plate regions highlighted.
@@ -214,19 +214,19 @@ File:
 src/vision/image_processor.py
 
 Tasks:
-- [ ] Combine image preprocessing functions.
-- [ ] Organize reusable functions.
-- [ ] Create a complete preprocessing pipeline.
-- [ ] Save intermediate processing results.
-- [ ] Test using different truck images.
+- [X] Combine image preprocessing functions.
+- [X] Organize reusable functions.
+- [X] Create a complete preprocessing pipeline.
+- [X] Save intermediate processing results.
+- [X] Test using different truck images.
 
 Expected Output:
 A reusable image preprocessing module.
 
 WEEK 1 COMPLETION:
-- [ ] All image processing functions work.
-- [ ] Different truck images are processed.
-- [ ] Code is organized and documented.
+- [X] All image processing functions work.
+- [X] Different truck images are processed.
+- [X] Code is organized and documented.
 
 ---
 
@@ -243,12 +243,12 @@ File:
 src/vision/plate_detector.py
 
 Tasks:
-- [ ] Understand object detection.
-- [ ] Understand YOLO architecture.
-- [ ] Set up a pretrained license plate detection model.
-- [ ] Load model weights.
-- [ ] Run inference on a truck image.
-- [ ] Extract bounding box coordinates.
+- [X] Understand object detection.
+- [X] Understand YOLO architecture.
+- [X] Set up a pretrained license plate detection model.
+- [X] Load model weights.
+- [X] Run inference on a truck image.
+- [X] Extract bounding box coordinates.
 
 Expected Output:
 Detected license plate bounding boxes.
@@ -263,11 +263,11 @@ File:
 src/vision/plate_detector.py
 
 Tasks:
-- [ ] Extract license plate coordinates.
-- [ ] Crop detected plate regions.
-- [ ] Save individual plate images.
-- [ ] Handle multiple detections.
-- [ ] Handle images without detected plates.
+- [X] Extract license plate coordinates.
+- [X] Crop detected plate regions.
+- [X] Save individual plate images.
+- [X] Handle multiple detections.
+- [X] Handle images without detected plates.
 
 Expected Output:
 Cropped license plate images.
@@ -278,12 +278,12 @@ File:
 src/vision/plate_ocr.py
 
 Tasks:
-- [ ] Install EasyOCR.
-- [ ] Initialize the OCR reader.
-- [ ] Read cropped license plate images.
-- [ ] Extract detected text.
-- [ ] Retrieve OCR confidence scores.
-- [ ] Normalize extracted text.
+- [X] Install PaddleOCR.
+- [X] Initialize the OCR reader.
+- [X] Read cropped license plate images.
+- [X] Extract detected text.
+- [X] Retrieve OCR confidence scores.
+- [X] Normalize extracted text.
 
 Expected Output:
 Extracted vehicle registration number.
@@ -294,12 +294,12 @@ File:
 src/vision/plate_pipeline.py
 
 Tasks:
-- [ ] Connect image preprocessing.
-- [ ] Integrate YOLO detection.
-- [ ] Integrate plate cropping.
-- [ ] Integrate OCR.
-- [ ] Return structured detection results.
-- [ ] Handle detection failures.
+- [X] Connect image preprocessing.
+- [X] Integrate YOLO detection.
+- [X] Integrate plate cropping.
+- [X] Integrate OCR.
+- [X] Return structured detection results.
+- [X] Handle detection failures.
 
 Expected Output:
 Truck image → License plate → Extracted text.
@@ -310,11 +310,11 @@ File:
 src/vision/plate_validation.py
 
 Tasks:
-- [ ] Normalize extracted text.
-- [ ] Validate Indian vehicle registration patterns.
-- [ ] Identify invalid OCR results.
-- [ ] Introduce confidence-based manual review.
-- [ ] Prevent automatic approval of uncertain results.
+- [X] Normalize extracted text.
+- [X] Validate Indian vehicle registration patterns.
+- [X] Identify invalid OCR results.
+- [X] Introduce confidence-based manual review.
+- [X] Prevent automatic approval of uncertain results.
 
 Expected Output:
 Valid, invalid or manual-review status.
@@ -325,13 +325,13 @@ File:
 src/vision/batch_evaluate.py
 
 Tasks:
-- [ ] Prepare a small labeled image dataset.
-- [ ] Run detection on multiple images.
-- [ ] Calculate detection precision.
-- [ ] Calculate detection recall.
-- [ ] Calculate OCR exact-match accuracy.
-- [ ] Measure processing time.
-- [ ] Save evaluation results.
+- [X] Prepare a small labeled image dataset.
+- [X] Run detection on multiple images.
+- [X] Calculate detection precision.
+- [X] Calculate detection recall.
+- [X] Calculate OCR exact-match accuracy.
+- [X] Measure processing time.
+- [X] Save evaluation results.
 
 Expected Output:
 Computer vision evaluation report.
@@ -342,21 +342,21 @@ File:
 tests/test_plate_validation.py
 
 Tasks:
-- [ ] Test valid registration numbers.
-- [ ] Test invalid registration numbers.
-- [ ] Test empty OCR results.
-- [ ] Test text normalization.
-- [ ] Test confidence-based review.
-- [ ] Run pytest.
+- [X] Test valid registration numbers.
+- [X] Test invalid registration numbers.
+- [X] Test empty OCR results.
+- [X] Test text normalization.
+- [X] Test confidence-based review.
+- [X] Run pytest.
 
 Expected Output:
 Passing computer vision validation tests.
 
 WEEK 2 COMPLETION:
-- [ ] License plate detection works.
-- [ ] OCR extracts registration numbers.
-- [ ] Validation works.
-- [ ] Evaluation report is generated.
+- [X] License plate detection works.
+- [X] OCR extracts registration numbers.
+- [X] Validation works.
+- [X] Evaluation report is generated.
 
 ---
 
