@@ -1,74 +1,153 @@
 
-from src.backend.routes import vehicles
-from src.backend.routes import gate
-from fastapi import FastAPI, Depends, HTTPException
-from sqlalchemy.orm import Session
-from sqlalchemy import text
-from sqlalchemy.exc import SQLAlchemyError
+from datetime import datetime, timezone
 
-from src.backend.database import get_db
-
-
-# ==========================================
-# 1. INITIALIZE FASTAPI APPLICATION
-# ==========================================
-
-app = FastAPI(
-    title="SmartGate API",
-    description="""
-    SmartGate - Intelligent Truck Gate Management System.
-
-    This backend manages:
-    - Vehicle registration
-    - Driver information
-    - Shipment management
-    - Automated gate entry and exit
-    """,
-    version="1.0.0",
-    docs_url="/docs",
-    redoc_url="/redoc"
+from sqlalchemy import (
+    Column,
+    Integer,
+    String,
+    DateTime,
+    ForeignKey
 )
 
-app.include_router(vehicles.router)
-app.include_router(gate.router)
+from sqlalchemy.orm import relationship
 
-# ==========================================
-# 2. ROOT ENDPOINT
-# ==========================================
-
-@app.get("/", tags=["General"])
-def home():
-
-    return {
-        "message": "Welcome to SmartGate API",
-        "project": "SmartGate",
-        "version": "1.0.0",
-        "status": "Running"
-    }
+from src.backend.database import Base
 
 
 # ==========================================
-# 3. HEALTH CHECK ENDPOINT
+# 1. VEHICLES TABLE
 # ==========================================
 
-@app.get("/health", tags=["Health"])
-def health_check(db: Session = Depends(get_db)):
+class Vehicle(Base):
 
-    try:
-        # Test database connectivity
-        db.execute(text("SELECT 1"))
+    __tablename__ = "vehicles"
 
-        return {
-            "status": "healthy",
-            "application": "SmartGate API",
-            "database": "connected"
-        }
+    id = Column(Integer, primary_key=True, index=True)
 
-    except SQLAlchemyError:
-        raise HTTPException(
-            status_code=503,
-            detail={
-                "status": "unhealthy",
-                "database": "disconnected"
-            }
-        )
+    registration_number = Column(
+        String(20),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    vehicle_type = Column(String(50))
+    owner_name = Column(String(100))
+
+    # Relationships
+    shipments = relationship("Shipment", back_populates="vehicle")
+    gate_records = relationship("GateRecord", back_populates="vehicle")
+
+
+# ==========================================
+# 2. DRIVERS TABLE
+# ==========================================
+
+class Driver(Base):
+
+    __tablename__ = "drivers"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    name = Column(String(100), nullable=False)
+
+    license_number = Column(
+        String(50),
+        unique=True,
+        nullable=False
+    )
+
+    phone = Column(String(15))
+
+    # Relationships
+    shipments = relationship("Shipment", back_populates="driver")
+    gate_records = relationship("GateRecord", back_populates="driver")
+
+
+# ==========================================
+# 3. SHIPMENTS TABLE
+# ==========================================
+
+class Shipment(Base):
+
+    __tablename__ = "shipments"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    reference_number = Column(
+        String(50),
+        unique=True,
+        nullable=False
+    )
+
+    vehicle_id = Column(
+        Integer,
+        ForeignKey("vehicles.id")
+    )
+
+    driver_id = Column(
+        Integer,
+        ForeignKey("drivers.id")
+    )
+
+    origin = Column(String(100))
+    destination = Column(String(100))
+
+    status = Column(
+        String(30),
+        default="Pending"
+    )
+
+    # Relationships
+    vehicle = relationship("Vehicle", back_populates="shipments")
+    driver = relationship("Driver", back_populates="shipments")
+
+    gate_records = relationship(
+        "GateRecord",
+        back_populates="shipment"
+    )
+
+
+# ==========================================
+# 4. GATE RECORDS TABLE
+# ==========================================
+
+class GateRecord(Base):
+    __tablename__ = "gate_records"
+
+    id = Column(Integer, primary_key=True, index=True)
+
+    vehicle_id = Column(
+        Integer,
+        ForeignKey("vehicles.id"),
+        nullable=False
+    )
+
+    driver_id = Column(
+        Integer,
+        ForeignKey("drivers.id"),
+        nullable=True
+    )
+
+    shipment_id = Column(
+        Integer,
+        ForeignKey("shipments.id"),
+        nullable=True
+    )
+
+    entry_time = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    exit_time = Column(
+        DateTime(timezone=True),
+        nullable=True
+    )
+
+    status = Column(String(30), default="Inside")
+
+    # Relationships
+    vehicle = relationship("Vehicle", back_populates="gate_records")
+    driver = relationship("Driver", back_populates="gate_records")
+    shipment = relationship("Shipment", back_populates="gate_records")
