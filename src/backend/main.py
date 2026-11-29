@@ -1,4 +1,6 @@
 
+from src.backend.routes import vehicles
+from src.backend.routes import gate
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import text
@@ -27,6 +29,8 @@ app = FastAPI(
     redoc_url="/redoc"
 )
 
+app.include_router(vehicles.router)
+app.include_router(gate.router)
 
 # ==========================================
 # 2. ROOT ENDPOINT
