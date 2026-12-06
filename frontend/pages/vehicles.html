@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGate | Vehicle Registration</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">🚛 SmartGate</div>
+        <span><a href="../index.html" style="color:#cbd5e1;text-decoration:none">← Back to Dashboard</a></span>
+    </header>
+    <main class="container">
+        <section class="form-card">
+            <div class="heading">
+                <h1>Vehicle Registration</h1>
+                <p>Register and validate vehicle details before gate entry.</p>
+            </div>
+            <form id="vehicleForm">
+                <div class="form-group">
+                    <label for="registrationNumber">Vehicle Registration Number</label>
+                    <input type="text" id="registrationNumber" placeholder="Example: TN01AB1234" maxlength="12" autocomplete="off" required>
+                    <div id="validationMessage" class="message">Enter your vehicle registration number.</div>
+                </div>
+                <div class="form-group">
+                    <label for="vehicleType">Vehicle Type</label>
+                    <select id="vehicleType" required>
+                        <option value="">Select vehicle type</option>
+                        <option value="Truck">Truck</option>
+                        <option value="Trailer">Trailer</option>
+                        <option value="Container">Container</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ownerName">Owner Name</label>
+                    <input type="text" id="ownerName" placeholder="Enter owner name">
+                </div>
+                <div class="format-info">
+                    <h3>Supported Registration Formats</h3>
+                    <p>Standard Indian Number: <strong>TN01AB1234</strong></p>
+                    <p>Bharat Series: <strong>22BH1234AB</strong></p>
+                </div>
+                <button type="submit" id="submitButton" disabled>Register Vehicle</button>
+                <div id="resultMessage" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+    <script src="../script.js" defer></script>
+    <script src="vehicles.js" defer></script>
+    <script src="../sidebar.js"></script>
+</body>
+</html>

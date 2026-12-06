@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGate - Yard Management</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>SmartGate</h1>
+        <p>Yard Management System</p>
+    </header>
+
+
+    <main>
+
+        <!-- REGISTER SLOT -->
+        <section class="card">
+            <h2>Register Parking Slot</h2>
+
+            <form id="slotForm">
+
+                <label for="slotNumber">Slot Number</label>
+                <input
+                    type="text"
+                    id="slotNumber"
+                    placeholder="Example: A01"
+                    required
+                >
+
+                <label for="zone">Zone</label>
+                <select id="zone">
+                    <option value="">Select Zone</option>
+                    <option value="Zone A">Zone A</option>
+                    <option value="Zone B">Zone B</option>
+                    <option value="Zone C">Zone C</option>
+                    <option value="Zone D">Zone D</option>
+                </select>
+
+                <button type="submit" id="registerSlotButton">
+                    Register Slot
+                </button>
+
+                <p id="slotMessage"></p>
+            </form>
+        </section>
+
+
+        <!-- YARD SUMMARY -->
+        <section class="card">
+            <h2>Yard Overview</h2>
+
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h3>Total Slots</h3>
+                    <p id="totalCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Available Slots</h3>
+                    <p id="availableCount">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Occupied Slots</h3>
+                    <p id="occupiedCount">0</p>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ASSIGN VEHICLE -->
+        <section class="card">
+            <h2>Assign Vehicle to Parking Slot</h2>
+
+            <form id="assignmentForm">
+
+                <label for="assignmentSlot">
+                    Select Available Slot
+                </label>
+
+                <select id="assignmentSlot" required>
+                    <option value="">Loading available slots...</option>
+                </select>
+
+                <label for="assignmentVehicle">
+                    Select Vehicle
+                </label>
+
+                <select id="assignmentVehicle" required>
+                    <option value="">Loading vehicles...</option>
+                </select>
+
+                <button type="submit" id="assignButton">
+                    Assign Parking Slot
+                </button>
+
+                <p id="assignmentMessage"></p>
+
+            </form>
+        </section>
+
+
+        <!-- ALL PARKING SLOTS -->
+        <section class="card">
+            <h2>Parking Slot Management</h2>
+
+            <button type="button" id="refreshSlots">
+                Refresh Slots
+            </button>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Slot Number</th>
+                            <th>Zone</th>
+                            <th>Vehicle ID</th>
+                            <th>Status</th>
+                            <th>Assigned At</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="slotTable">
+                        <tr>
+                            <td colspan="6">Loading parking slots...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../script.js" defer></script>
+<script src="yard.js" defer></script>
+<script src="../sidebar.js"></script>
+
+</body>
+</html>

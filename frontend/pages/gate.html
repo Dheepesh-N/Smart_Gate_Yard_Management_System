@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGate - Gate Management</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>SmartGate</h1>
+            <p>Gate Entry & Exit Management</p>
+        </header>
+
+        <main>
+
+            <!-- Gate Entry -->
+            <section class="card">
+                <h2>Truck Entry</h2>
+
+                <form id="entryForm">
+                    <label for="entryRegistration">
+                        Vehicle Registration Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="entryRegistration"
+                        placeholder="e.g. TN01AB1234"
+                        required
+                    >
+
+                    <button type="submit" id="entryButton">
+                        Record Entry
+                    </button>
+
+                    <p id="entryMessage"></p>
+                </form>
+            </section>
+
+            <!-- Gate Exit -->
+            <section class="card">
+                <h2>Truck Exit</h2>
+
+                <form id="exitForm">
+                    <label for="exitRegistration">
+                        Vehicle Registration Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="exitRegistration"
+                        placeholder="e.g. TN01AB1234"
+                        required
+                    >
+
+                    <button type="submit" id="exitButton">
+                        Record Exit
+                    </button>
+
+                    <p id="exitMessage"></p>
+                </form>
+            </section>
+
+            <!-- Active Trucks -->
+            <section class="card">
+                <h2>Currently Inside</h2>
+
+                <button type="button" id="refreshActive">
+                    Refresh
+                </button>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Vehicle Number</th>
+                                <th>Entry Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="activeTable">
+                            <tr>
+                                <td colspan="3">
+                                    Loading active trucks...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Gate History -->
+            <section class="card">
+                <h2>Gate History</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Vehicle Number</th>
+                                <th>Entry Time</th>
+                                <th>Exit Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTable">
+                            <tr>
+                                <td colspan="4">
+                                    Gate history will appear here.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../script.js" defer></script>
+    <script src="gate.js" defer></script>
+    <script src="../sidebar.js"></script>
+
+</body>
+</html>

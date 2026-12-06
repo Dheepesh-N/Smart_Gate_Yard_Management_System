@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGate - Vision Detection</title>
+
+    <!-- Common stylesheet (we will complete it at the end) -->
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body class="vision-page">
+
+    <div class="container">
+
+        <header>
+            <h1>SmartGate</h1>
+            <p>AI-Based Vehicle Number Plate Detection</p>
+        </header>
+
+        <main>
+
+            <!-- Image Upload Section -->
+            <section class="card">
+
+                <h2>Truck Image Upload</h2>
+
+                <p>
+                    Upload a truck image to detect its license plate
+                    using YOLO and PaddleOCR.
+                </p>
+
+                <form id="visionForm">
+
+                    <label for="truckImage">
+                        Select Truck Image
+                    </label>
+
+                    <input
+                        type="file"
+                        id="truckImage"
+                        name="file"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        required
+                    >
+
+                    <p class="help-text">
+                        Supported formats: JPG, JPEG, PNG, WEBP.
+                        Maximum size: 10 MB.
+                    </p>
+
+                    <!-- Image Preview -->
+                    <div id="previewContainer" hidden>
+                        <h3>Image Preview</h3>
+
+                        <img
+                            id="imagePreview"
+                            alt="Selected truck preview"
+                        >
+                    </div>
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            id="detectButton"
+                        >
+                            Detect Number Plate
+                        </button>
+
+                        <button
+                            type="button"
+                            id="resetVisionButton"
+                        >
+                            Clear
+                        </button>
+
+                    </div>
+
+                    <p id="visionMessage" role="status" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+            <!-- Detection Results -->
+            <section class="card" id="resultSection" hidden>
+
+                <h2>Detection Results</h2>
+
+                <div class="result-item">
+                    <span>Detected Registration Number</span>
+                    <strong id="detectedNumber">-</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>OCR Confidence</span>
+                    <strong id="confidenceValue">-</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Plate Validation</span>
+                    <strong id="validationValue">-</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Review Required</span>
+                    <strong id="reviewValue">-</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Detection Status</span>
+                    <strong id="detectionStatus">-</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Original File</span>
+                    <strong id="filenameValue">-</strong>
+                </div>
+
+                <div class="result-item">
+                    <span>Raw OCR Text</span>
+                    <strong id="rawOcrValue">-</strong>
+                </div>
+
+            </section>
+
+            <!-- Information -->
+            <section class="card">
+
+                <h2>How Vision Detection Works</h2>
+
+                <ol>
+                    <li>Upload a truck image.</li>
+                    <li>YOLO detects the license plate.</li>
+                    <li>OpenCV processes the detected plate.</li>
+                    <li>PaddleOCR extracts the registration number.</li>
+                    <li>Plate validation checks the extracted text.</li>
+                    <li>The system displays the detection result.</li>
+                </ol>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../script.js" defer></script>
+    <script src="vision.js" defer></script>
+    <script src="../sidebar.js"></script>
+    
+
+</body>
+</html>

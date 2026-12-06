@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGate | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-brand">
+            <h2>🚛 SmartGate</h2>
+            <p>Yard Management System</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="index.html" class="nav-link active">🏠 Dashboard</a>
+            <a href="pages/vehicles.html" class="nav-link">🚚 Vehicles</a>
+            <a href="pages/gate.html" class="nav-link">🚪 Gate Management</a>
+            <a href="pages/vision.html" class="nav-link">📷 Vision & OCR</a>
+            <a href="pages/shipments.html" class="nav-link">📦 Shipments</a>
+            <a href="pages/yard.html" class="nav-link">🏗️ Yard Management</a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>SmartGate v1.0</p>
+            <small>Intelligent Gate Automation</small>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Monitor your gate and yard operations</p>
+                </div>
+            </div>
+
+            <button id="refreshDashboard" class="btn">
+                ↻ Refresh Dashboard
+            </button>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="dashboard-welcome">
+
+            <h2>Welcome to SmartGate</h2>
+
+            <p>
+                SmartGate automates truck entry, number plate recognition,
+                vehicle verification, shipment tracking and yard allocation.
+            </p>
+
+            <p>
+                <strong>System Status:</strong>
+                <span id="apiStatus">Checking...</span>
+            </p>
+
+            <p id="dashboardMessage">
+                Connecting to SmartGate API...
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <h3>Registered Vehicles</h3>
+                <p id="totalVehicles">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Trucks Inside</h3>
+                <p id="trucksInside">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Shipments</h3>
+                <p id="totalShipments">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Available Yard Slots</h3>
+                <p id="availableSlots">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Total Yard Slots</h3>
+                <p id="totalSlots">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Occupied Yard Slots</h3>
+                <p id="occupiedSlots">0</p>
+            </div>
+
+        </section>
+
+
+        <!-- MANAGEMENT MODULES -->
+        <section class="card">
+
+            <h2>Management Modules</h2>
+
+            <div class="module-grid">
+
+                <a href="pages/vehicles.html" class="module-card">
+                    <h3>🚚 Vehicles</h3>
+                    <p>Register and manage vehicles.</p>
+                </a>
+
+                <a href="pages/gate.html" class="module-card">
+                    <h3>🚪 Gate Management</h3>
+                    <p>Manage truck entry and exit operations.</p>
+                </a>
+
+                <a href="pages/vision.html" class="module-card">
+                    <h3>📷 Vision & OCR</h3>
+                    <p>Detect and recognize vehicle number plates.</p>
+                </a>
+
+                <a href="pages/shipments.html" class="module-card">
+                    <h3>📦 Shipments</h3>
+                    <p>Track shipment operations.</p>
+                </a>
+
+                <a href="pages/yard.html" class="module-card">
+                    <h3>🏗️ Yard Management</h3>
+                    <p>Manage yard slots and vehicle assignments.</p>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT GATE ACTIVITY -->
+        <section class="card">
+
+            <h2>Recent Gate Activity</h2>
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Vehicle ID</th>
+                            <th>Entry Time</th>
+                            <th>Exit Time</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentGateTable">
+                        <tr>
+                            <td colspan="4">Loading activity...</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 SmartGate | Intelligent Yard Management System</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="script.js"></script>
+<script src="dashboard.js"></script>
+<script src="sidebar.js"></script>
+
+</body>
+</html>

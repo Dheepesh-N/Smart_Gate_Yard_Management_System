@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartGate - Shipments</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>SmartGate</h1>
+            <p>Shipment Management System</p>
+        </header>
+
+        <main>
+
+            <!-- Create Shipment -->
+            <section class="card">
+                <h2>Create New Shipment</h2>
+
+                <form id="shipmentForm">
+
+                    <label for="shipmentNumber">Shipment Reference</label>
+                    <input
+                        type="text"
+                        id="shipmentNumber"
+                        placeholder="e.g. SHP-2026-001"
+                        required
+                    >
+
+                    <label for="vehicleId">Vehicle Registration Number</label>
+                    <select id="vehicleId" required>
+                        <option value="">Loading vehicles...</option>
+                    </select>
+
+                    <label for="cargoDescription">Cargo Description</label>
+                    <input
+                        type="text"
+                        id="cargoDescription"
+                        placeholder="Enter cargo details"
+                        required
+                    >
+
+                    <label for="origin">Origin</label>
+                    <input
+                        type="text"
+                        id="origin"
+                        placeholder="Enter origin"
+                        required
+                    >
+
+                    <label for="destination">Destination</label>
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="Enter destination"
+                        required
+                    >
+
+                    <button type="submit" id="createButton">
+                        Create Shipment
+                    </button>
+
+                    <p id="shipmentMessage"></p>
+
+                </form>
+            </section>
+
+            <!-- Shipment Status -->
+            <section class="card">
+                <h2>Shipment Operations</h2>
+
+                <label for="operationShipment">
+                    Select Shipment
+                </label>
+
+                <select id="operationShipment">
+                    <option value="">Select a shipment</option>
+                </select>
+
+                <div>
+                    <h3>Loading</h3>
+                    <button type="button" id="loadingButton">
+                        Mark as Loaded
+                    </button>
+                </div>
+
+                <hr>
+
+                <div>
+                    <h3>Unloading</h3>
+                    <button type="button" id="unloadingButton">
+                        Mark as Unloaded
+                    </button>
+                </div>
+
+                <p id="operationMessage"></p>
+            </section>
+
+            <!-- Shipment History -->
+            <section class="card">
+
+                <h2>Shipment Records</h2>
+
+                <button type="button" id="refreshShipments">
+                    Refresh
+                </button>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Shipment ID</th>
+                                <th>Vehicle</th>
+                                <th>Cargo</th>
+                                <th>Origin</th>
+                                <th>Destination</th>
+                                <th>Loading</th>
+                                <th>Unloading</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="shipmentTable">
+                            <tr>
+                                <td colspan="7">
+                                    Loading shipment records...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../script.js" defer></script>
+    <script src="shipments.js" defer></script>
+    <script src="../sidebar.js"></script>
+
+</body>
+</html>

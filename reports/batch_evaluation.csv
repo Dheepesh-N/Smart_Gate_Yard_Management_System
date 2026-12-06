@@ -1,0 +1,16 @@
+Metric,Value
+Total images,94
+Ground-truth plates,118
+Predicted plates,121
+True positives,116
+False positives,5
+False negatives,2
+Precision,95.87%
+Recall,98.31%
+F1-score,97.07%
+mAP@50,99.44%
+mAP@50-95,86.92%
+OCR attempts,121
+OCR successful,120
+OCR failed,1
+OCR success rate,99.17%
