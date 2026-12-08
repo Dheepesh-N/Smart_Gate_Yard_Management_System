@@ -1,632 +1,211 @@
-# 🚛 SmartGate – AI-Powered Yard Gate Automation System
+# SmartGate – AI-Powered Gate Automation & Yard Management System
 
-## 1. Project Overview
+An intelligent Gate Automation and Yard Management System that combines Computer Vision, YOLO-based object detection, Optical Character Recognition (OCR), and backend automation to streamline vehicle entry, exit, verification, and yard operations.
 
-SmartGate is an AI-powered Yard Gate Automation System designed
-to automate truck identification, gate entry/exit management,
-shipment tracking, and yard inventory management.
-
-The system uses Computer Vision and OCR to identify truck
-license plates and extract vehicle registration numbers.
-
-The extracted information is integrated with a backend system
-and database to automate gate operations and maintain real-time
-yard records.
-
-### Problem Statement
-
-Traditional logistics yards rely on manual processes to record
-truck entries, verify shipments, assign parking locations, and
-track vehicle movements.
-
-These processes can lead to:
-- Manual data entry errors.
-- Delays during truck entry and exit.
-- Difficulty tracking vehicles inside the yard.
-- Inefficient parking and dock assignments.
-- Limited real-time visibility.
-
-### Proposed Solution
-
-SmartGate provides an integrated solution using:
-
-1. Computer Vision for vehicle/license plate detection.
-2. OCR for automatic number extraction.
-3. REST APIs for gate workflow management.
-4. MySQL for vehicle and shipment records.
-5. Dashboard for real-time yard monitoring.
+SmartGate aims to reduce manual gate operations, improve vehicle identification accuracy, and provide better visibility into vehicle movement and yard availability.
 
 ---
 
-## 2. Project Objectives
+## Project Overview
 
-- Automate truck license plate identification.
-- Extract registration numbers using OCR.
-- Maintain vehicle and driver information.
-- Automate gate entry and exit records.
-- Verify vehicle and shipment information.
-- Track vehicles currently inside the yard.
-- Assign parking slots and dock doors.
-- Display operational information through a dashboard.
-- Evaluate computer vision accuracy and processing time.
+SmartGate is designed to automate vehicle identification and gate management in logistics facilities, warehouses, and industrial premises.
 
----
+The system uses Computer Vision to detect vehicle number plates, extracts registration numbers using OCR, and verifies vehicle information against registered records.
 
-## 3. Technology Stack
+It also provides a dashboard for managing vehicles, gate operations, shipments, and yard availability.
 
-| Technology | Purpose |
-|------------|---------|
-| Python | Main programming language |
-| OpenCV | Image processing |
-| YOLO | License plate detection |
-| EasyOCR | Text extraction |
-| PyTorch | Deep learning inference |
-| NumPy | Image data processing |
-| FastAPI | Backend REST APIs |
-| MySQL | Database |
-| SQLAlchemy | Database integration |
-| Streamlit | Dashboard |
-| Pytest | Testing |
-| Git & GitHub | Version control |
+### Main Workflow
 
----
-
-## 4. System Architecture
-
-Truck Image
-↓
-Image Processing (OpenCV)
-↓
-License Plate Detection (YOLO)
-↓
-Plate Region Extraction
-↓
-Text Recognition (EasyOCR)
-↓
+```text
+Vehicle Camera / Image
+        |
+        v
+Vehicle Detection
+        |
+        v
+YOLO Number Plate Detection
+        |
+        v
+Number Plate Extraction
+        |
+        v
+Image Preprocessing
+        |
+        v
+PaddleOCR Text Recognition
+        |
+        v
+Plate Normalization & Validation
+        |
+        v
+Vehicle Verification
+        |
+        v
 FastAPI Backend
-↓
-Vehicle & Shipment Verification
-↓
-MySQL Database
-↓
-Yard Management Dashboard
----
-
-# 5. DEVELOPMENT ROADMAP
-
-The project will be developed in 25 working days.
-
-Each task must be completed and tested before moving
-to the next task.
-
-Estimated daily effort: 2 hours.
+        |
+        v
+Database
+        |
+        v
+SmartGate Dashboard
+```
 
 ---
 
-# PHASE 1: COMPUTER VISION FOUNDATION
+## Key Features
 
-## WEEK 1 – Image Processing Using OpenCV
+### 1. AI-Based Number Plate Detection
+- YOLO-based license plate detection.
+- Custom-trained YOLO model for vehicle number plates.
+- Automatic identification of number plate regions.
+- Bounding-box-based plate localization.
 
-Goal: Develop an image preprocessing module that prepares
-truck images for license plate detection.
+### 2. Automatic Number Plate Recognition
+- PaddleOCR integration for text extraction.
+- Image preprocessing to improve recognition.
+- Plate text normalization.
+- Indian vehicle registration number validation.
+- Confidence-based recognition results.
 
-### DAY 1 – Image Loading and Validation
+### 3. Vehicle Management
+- Register and manage vehicle information.
+- Retrieve registered vehicle records.
+- Verify detected number plates against vehicle records.
 
-File:
-src/vision/image_processor.py
+### 4. Gate Management
+- Vehicle entry and exit management.
+- Vehicle verification through the backend.
+- Gate operation records.
+- Vehicle movement tracking.
 
-Tasks:
-- [x] Create the image_processor.py file.
-- [x] Implement image loading using cv2.imread().
-- [x] Validate whether the image exists.
-- [x] Handle invalid image formats.
-- [x] Display the original truck image.
-- [x] Print image dimensions and channels.
+### 5. Shipment Management
+- Shipment record management.
+- Vehicle and shipment information handling.
+- Shipment tracking through the backend.
 
-Expected Output:
-Successfully load and display a truck image.
+### 6. Yard Management
+- Yard slot management.
+- Available and occupied slot tracking.
+- Vehicle occupancy information.
+- Yard utilization overview.
 
-### DAY 2 – Image Properties and Manipulation
+### 7. Dashboard
+- Registered vehicle statistics.
+- Trucks currently inside.
+- Total shipment statistics.
+- Available and occupied yard slots.
+- Vehicle, gate, shipment, and yard management pages.
 
-File:
-src/vision/image_processor.py
-
-Tasks:
-- [x] Understand image representation using NumPy.
-- [x] Extract image height and width.
-- [x] Understand BGR color channels.
-- [x] Implement image resizing.
-- [x] Implement image cropping.
-- [x] Save processed images.
-
-Expected Output:
-Resized and cropped truck images.
-
-### DAY 3 – Color Space Conversion
-
-File:
-src/vision/image_processor.py
-
-Tasks:
-- [x] Convert BGR images into RGB.
-- [x] Convert color images into grayscale.
-- [x] Understand image channels.
-- [x] Save grayscale images.
-- [x] Compare original and grayscale images.
-
-Expected Output:
-Original, RGB and grayscale images.
-
-### DAY 4 – Image Enhancement
-
-File:
-src/vision/image_processor.py
-
-Tasks:
-- [x] Implement Gaussian Blur.
-- [x] Understand image noise.
-- [x] Apply noise reduction.
-- [x] Implement CLAHE.
-- [x] Apply adaptive thresholding.
-- [x] Compare enhanced images.
-
-Expected Output:
-Enhanced license plate images.
-
-### DAY 5 – Edge Detection
-
-File:
-src/vision/image_processor.py
-
-Tasks:
-- [x] Implement Canny edge detection.
-- [x] Understand image gradients.
-- [x] Apply morphological operations.
-- [x] Identify object boundaries.
-- [x] Save edge detection output.
-
-Expected Output:
-Edge-detected truck images.
-
-### DAY 6 – Contour Detection
-
-File:
-src/vision/image_processor.py
-
-Tasks:
-- [x] Implement contour detection.
-- [x] Find rectangular regions.
-- [x] Calculate contour area.
-- [x] Calculate aspect ratios.
-- [x] Filter potential license plate regions.
-- [x] Draw bounding boxes.
-
-Expected Output:
-Potential license plate regions highlighted.
-
-### DAY 7 – Image Processing Integration
-
-File:
-src/vision/image_processor.py
-
-Tasks:
-- [x] Combine image preprocessing functions.
-- [x] Organize reusable functions.
-- [x] Create a complete preprocessing pipeline.
-- [x] Save intermediate processing results.
-- [x] Test using different truck images.
-
-Expected Output:
-A reusable image preprocessing module.
-
-WEEK 1 COMPLETION:
-- [x] All image processing functions work.
-- [x] Different truck images are processed.
-- [x] Code is organized and documented.
+### 8. Live Camera Integration – Experimental
+- Smartphone camera used as an IP camera.
+- Live video stream testing through OpenCV.
+- YOLO-based plate detection on camera frames.
+- Entry and exit camera processing experiments.
+- Live CCTV automation is under development and is not yet part of the deployed dashboard.
 
 ---
 
-# PHASE 2: LICENSE PLATE DETECTION AND OCR
+## Technology Stack
 
-## WEEK 2 – Computer Vision and Text Recognition
-
-Goal: Automatically detect license plates and extract
-vehicle registration numbers.
-
-### DAY 8 – YOLO Integration
-
-File:
-src/vision/plate_detector.py
-
-Tasks:
-- [x] Understand object detection.
-- [x] Understand YOLO architecture.
-- [x] Set up a pretrained license plate detection model.
-- [x] Load model weights.
-- [x] Run inference on a truck image.
-- [x] Extract bounding box coordinates.
-
-Expected Output:
-Detected license plate bounding boxes.
-
-Note: Use a pretrained license plate detection model.
-A general vehicle detection model does not necessarily
-detect license plates.
-
-### DAY 9 – License Plate Extraction
-
-File:
-src/vision/plate_detector.py
-
-Tasks:
-- [x] Extract license plate coordinates.
-- [x] Crop detected plate regions.
-- [x] Save individual plate images.
-- [x] Handle multiple detections.
-- [x] Handle images without detected plates.
-
-Expected Output:
-Cropped license plate images.
-
-### DAY 10 – OCR Integration
-
-File:
-src/vision/plate_ocr.py
-
-Tasks:
-- [X] Install PaddleOCR.
-- [X] Initialize the OCR reader.
-- [X] Read cropped license plate images.
-- [X] Extract detected text.
-- [X] Retrieve OCR confidence scores.
-- [X] Normalize extracted text.
-
-Expected Output:
-Extracted vehicle registration number.
-
-### DAY 11 – Complete Detection Pipeline
-
-File:
-src/vision/plate_pipeline.py
-
-Tasks:
-- [X] Connect image preprocessing.
-- [X] Integrate YOLO detection.
-- [X] Integrate plate cropping.
-- [X] Integrate OCR.
-- [X] Return structured detection results.
-- [X] Handle detection failures.
-
-Expected Output:
-Truck image → License plate → Extracted text.
-
-### DAY 12 – Registration Number Validation
-
-File:
-src/vision/plate_validation.py
-
-Tasks:
-- [X] Normalize extracted text.
-- [X] Validate Indian vehicle registration patterns.
-- [X] Identify invalid OCR results.
-- [X] Introduce confidence-based manual review.
-- [X] Prevent automatic approval of uncertain results.
-
-Expected Output:
-Valid, invalid or manual-review status.
-
-### DAY 13 – Model Evaluation
-
-File:
-src/vision/batch_evaluate.py
-
-Tasks:
-- [X] Prepare a small labeled image dataset.
-- [X] Run detection on multiple images.
-- [X] Calculate detection precision.
-- [X] Calculate detection recall.
-- [X] Calculate OCR exact-match accuracy.
-- [X] Measure processing time.
-- [X] Save evaluation results.
-
-Expected Output:
-Computer vision evaluation report.
-
-### DAY 14 – Vision Testing
-
-File:
-tests/test_plate_validation.py
-
-Tasks:
-- [X] Test valid registration numbers.
-- [X] Test invalid registration numbers.
-- [X] Test empty OCR results.
-- [X] Test text normalization.
-- [X] Test confidence-based review.
-- [X] Run pytest.
-
-Expected Output:
-Passing computer vision validation tests.
-
-WEEK 2 COMPLETION:
-- [X] License plate detection works.
-- [X] OCR extracts registration numbers.
-- [X] Validation works.
-- [X] Evaluation report is generated.
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Computer Vision | OpenCV |
+| Object Detection | YOLO11 |
+| OCR | PaddleOCR |
+| Backend | FastAPI |
+| Database | SQLite |
+| ORM | SQLAlchemy |
+| API Testing | Pytest |
+| Frontend | HTML, CSS, JavaScript |
+| Dashboard | Streamlit |
+| Version Control | Git & GitHub |
 
 ---
 
-# PHASE 3: BACKEND DEVELOPMENT
+## Machine Learning Model
 
-## WEEK 3 – FastAPI and Database Integration
+### YOLO License Plate Detection
 
-Goal: Build the backend responsible for vehicle registration,
-shipment management and gate operations.
+A custom YOLO11 model was trained using a dataset of truck and vehicle number plate images.
 
-### DAY 15 – Database Design
+**Training Configuration**
 
-Files:
-src/backend/database.py
-src/backend/models.py
+| Parameter | Value |
+|---|---|
+| Model | YOLO11n |
+| Dataset Images | 470 |
+| Training Images | 376 |
+| Validation Images | 94 |
+| Image Size | 416 |
+| Epochs | 30 |
+| Batch Size | 2 |
+| Training Device | CPU |
+| Class | License Plate |
 
-Tasks:
-- [X] Set up SQLAlchemy.
-- [X] Connect to MySQL (SQLite can be used initially).
-- [X] Create Vehicles table.
-- [X] Create Drivers table.
-- [X] Create Shipments table.
-- [X] Create GateRecords table.
-- [X] Define primary and foreign keys.
-- [X] Test database connectivity.
+### Model Evaluation Results
 
-Expected Output:
-Working database with relational tables.
+Evaluation was performed using 94 validation images.
 
-### DAY 16 – FastAPI Setup
+| Metric | Result |
+|---|---:|
+| Ground Truth Boxes | 118 |
+| Predicted Boxes | 121 |
+| Matched Detections | 116 |
+| False Positives | 5 |
+| False Negatives | 2 |
+| Precision | 95.87% |
+| Recall | 98.31% |
+| F1 Score | 97.07% |
 
-File:
-src/backend/main.py
+### OCR Evaluation
 
-Tasks:
-- [X] Install FastAPI.
-- [X] Initialize FastAPI application.
-- [X] Configure database dependency.
-- [X] Create health-check endpoint.
-- [X] Configure API documentation.
-- [X] Run using Uvicorn.
+PaddleOCR was tested on the 116 matched plate detections.
 
-Expected Output:
-Working backend at /docs.
+| Metric | Result |
+|---|---:|
+| Successfully Extracted Plates | 116 |
+| Extraction Rate | 100% |
 
-### DAY 17 – Vehicle Management APIs
-
-File:
-src/backend/routes/vehicles.py
-
-Tasks:
-- [X] Create vehicle registration endpoint.
-- [X] Retrieve all vehicles.
-- [X] Retrieve vehicle by ID.
-- [X] Update vehicle details.
-- [X] Delete vehicle records.
-- [X] Validate duplicate registration numbers.
-
-Expected Output:
-Vehicle CRUD APIs.
-
-### DAY 18 – Gate Entry and Exit APIs
-
-File:
-src/backend/routes/gate.py
-
-Tasks:
-- [X] Implement truck entry endpoint.
-- [X] Implement truck exit endpoint.
-- [X] Record entry timestamp.
-- [X] Record exit timestamp.
-- [X] Prevent duplicate active entries.
-- [X] Maintain gate activity history.
-
-Expected Output:
-Functional gate management APIs.
-
-### DAY 19 – Computer Vision API Integration
-
-File:
-src/backend/routes/vision.py
-
-Tasks:
-- [X] Create image upload endpoint.
-- [X] Accept truck images.
-- [X] Invoke plate detection pipeline.
-- [X] Retrieve OCR results.
-- [X] Return registration number.
-- [X] Return confidence and review status.
-- [X] Handle processing errors.
-
-Expected Output:
-Image upload API connected to OCR.
-
-### DAY 20 – Backend Testing
-
-File:
-tests/test_api.py
-
-Tasks:
-- [X] Test vehicle registration.
-- [X] Test vehicle retrieval.
-- [X] Test gate entry.
-- [X] Test gate exit.
-- [X] Test invalid requests.
-- [X] Test duplicate entries.
-- [X] Verify database updates.
-
-Expected Output:
-Tested backend functionality.
-
-WEEK 3 COMPLETION:
-- [X] FastAPI works.
-- [X] Database integration works.
-- [X] Vehicle APIs work.
-- [X] Gate entry and exit work.
-- [X] Vision pipeline connects to backend.
+*Note: The OCR result represents successful text extraction on the tested matched detections. It does not necessarily mean every extracted character was an exact ground-truth match.*
 
 ---
 
-# PHASE 4: YARD MANAGEMENT AND DASHBOARD
+## System Architecture
 
-## WEEK 4 – Yard Operations
+SmartGate is organized into three major layers:
 
-Goal: Track vehicles inside the yard and manage
-parking locations and dock assignments.
+**1. Vision Layer**
+- OpenCV image processing.
+- YOLO number plate detection.
+- Plate cropping and enhancement.
+- PaddleOCR text extraction.
+- Number plate validation.
 
-### DAY 21 – Yard Inventory Management
+**2. Backend Layer**
+- FastAPI REST API.
+- Vehicle verification.
+- Gate operations.
+- Shipment management.
+- Yard management.
+- SQLAlchemy database integration.
 
-Files:
-src/backend/models.py
-src/backend/routes/yard.py
-
-Tasks:
-- [X] Create YardSlots table.
-- [X] Register available parking slots.
-- [X] Retrieve available slots.
-- [X] Assign parking slots to trucks.
-- [X] Prevent duplicate slot assignments.
-- [X] Release occupied slots.
-
-Expected Output:
-Yard inventory management APIs.
-
-### DAY 22 – Shipment Management
-
-File:
-src/backend/routes/shipments.py
-
-Tasks:
-- [X] Register shipments.
-- [X] Retrieve shipment information.
-- [X] Associate shipments with vehicles.
-- [X] Update shipment status.
-- [X] Track loading and unloading.
-- [X] Implement dock door assignments.
-
-Expected Output:
-Shipment and dock management APIs.
-
-### DAY 23 – Dashboard Development
-
-File:
-dashboard/app.py
-
-Tasks:
-- [ ] Create Streamlit application.
-- [ ] Display total truck entries.
-- [ ] Display trucks currently inside.
-- [ ] Display completed exits.
-- [ ] Display pending manual verification.
-- [ ] Display available parking slots.
-- [ ] Display recent gate activity.
-
-Expected Output:
-Working yard management dashboard.
-
-### DAY 24 – Gate Capture Interface
-
-File:
-dashboard/pages/1_Gate_Capture.py
-
-Tasks:
-- [ ] Add truck image upload.
-- [ ] Display uploaded image.
-- [ ] Display detected license plate.
-- [ ] Display OCR output.
-- [ ] Display confidence score.
-- [ ] Allow manual correction.
-- [ ] Allow operator confirmation.
-- [ ] Submit confirmed result to backend.
-
-Expected Output:
-Interactive gate operator interface.
+**3. Application Layer**
+- Dashboard overview.
+- Vehicle management.
+- Gate management.
+- Shipment management.
+- Yard management.
+- Vision testing interface.
 
 ---
 
-# PHASE 5: TESTING AND DOCUMENTATION
+## Project Structure
 
-## WEEK 5 – Integration and Finalization
-
-### DAY 25 – Final Integration and Documentation
-
-Files:
-README.md
-docs/RESULTS.md
-
-Tasks:
-- [ ] Integrate computer vision and backend.
-- [ ] Integrate backend and dashboard.
-- [ ] Test complete truck entry workflow.
-- [ ] Test complete truck exit workflow.
-- [ ] Test shipment verification.
-- [ ] Test yard slot assignment.
-- [ ] Record actual model evaluation metrics.
-- [ ] Document system architecture.
-- [ ] Add screenshots.
-- [ ] Document installation instructions.
-- [ ] Push completed project to GitHub.
-
-Expected Output:
-Complete SmartGate application.
-
----
-
-# 6. Final Project Features
-
-The completed system should support:
-
-### Computer Vision
-- Truck image processing.
-- License plate detection.
-- Plate extraction.
-- OCR recognition.
-- Confidence-based validation.
-- Detection evaluation.
-
-### Gate Management
-- Vehicle registration.
-- Driver information.
-- Shipment verification.
-- Automated gate entry.
-- Automated gate exit.
-- Gate history.
-
-### Yard Management
-- Vehicle tracking.
-- Yard occupancy.
-- Parking slot assignment.
-- Dock door assignment.
-- Shipment status tracking.
-
-### Dashboard
-- Operational KPIs.
-- Gate activity.
-- Vehicle inventory.
-- Pending verification.
-- Yard occupancy.
-
----
-
-# 7. Project Folder Structure
-
+```text
 SmartGate/
 │
 ├── src/
-│   ├── vision/
-│   │   ├── image_processor.py
-│   │   ├── plate_detector.py
-│   │   ├── plate_ocr.py
-│   │   ├── plate_pipeline.py
-│   │   ├── plate_validation.py
-│   │   └── batch_evaluate.py
-│   │
 │   ├── backend/
 │   │   ├── main.py
 │   │   ├── database.py
@@ -639,160 +218,189 @@ SmartGate/
 │   │       ├── yard.py
 │   │       └── shipments.py
 │   │
-│   └── services/
-│       └── gate_service.py
+│   └── vision/
+│       ├── plate_pipeline.py
+│       ├── plate_ocr.py
+│       ├── plate_validation.py
+│       └── dual_camera_ocr.py
 │
 ├── dashboard/
-│   ├── app.py
+│   └── app.py
+│
+├── frontend/
+│   ├── index.html
+│   ├── dashboard.js
 │   └── pages/
-│       └── 1_Gate_Capture.py
+│
+├── models/
+│   └── license_plate.pt
 │
 ├── data/
-│   ├── input/
-│   └── processed/
-│
-├── tests/
-│   ├── test_plate_validation.py
-│   └── test_api.py
+│   └── license_plate.yaml
 │
 ├── docs/
 │   └── RESULTS.md
 │
+├── reports/
+│
+├── tests/
+│
+├── .gitignore
 ├── requirements.txt
-├── README.md
-└── .gitignore
+└── README.md
+```
 
 ---
 
-# 8. Development Rules
+## Installation and Setup
 
-1. Complete tasks sequentially.
-2. Do not move to the next task until the current task works.
-3. Use functions and reusable modules.
-4. Avoid writing the entire application inside one Python file.
-5. Handle exceptions and invalid inputs.
-6. Test each module independently.
-7. Maintain Git commits regularly.
-8. Document important technical decisions.
-9. Never report unmeasured accuracy results.
-10. Keep the code understandable and maintainable.
+### Prerequisites
 
----
+- Python 3.10 or later (a compatible version for the installed dependencies).
+- Git.
+- Visual Studio Code or another Python IDE.
 
-# 9. Git Workflow
+### 1. Clone the Repository
 
-Initialize repository:
+```bash
+git clone https://github.com/Dheepesh-N/Smart_Gate_Yard_Management_System.git
+```
 
-git init
+```bash
+cd Smart_Gate_Yard_Management_System
+```
 
-Create development branch:
+### 2. Create a Virtual Environment
 
-git checkout -b development
+```bash
+python -m venv .venv
+```
 
-For each completed task:
+### 3. Activate the Environment
 
-git add .
-git commit -m "Day 1: Implement image loading"
+Windows PowerShell:
 
-Example commits:
+```powershell
+.venv\Scripts\activate
+```
 
-Day 1: Implement image loading
-Day 2: Add image properties and resizing
-Day 3: Implement color conversion
-Day 4: Add image enhancement
-Day 5: Implement edge detection
+### 4. Install Dependencies
 
-Push repository:
+```bash
+pip install -r requirements.txt
+```
 
-git remote add origin YOUR_GITHUB_REPOSITORY
+### 5. Run the FastAPI Backend
 
-git push -u origin development
+```bash
+uvicorn src.backend.main:app --reload
+```
 
-Merge completed development work into main
-after testing.
+Backend API:
 
----
+```text
+http://127.0.0.1:8000
+```
 
-# 10. Learning Outcomes
+API Documentation:
 
-By completing this project, you will gain practical experience in:
+```text
+http://127.0.0.1:8000/docs
+```
 
-- Python programming.
-- Computer Vision.
-- Image Processing.
-- Object Detection.
-- OCR.
-- Deep Learning inference.
-- REST API development.
-- Backend engineering.
-- Database design.
-- SQL.
-- Software testing.
-- Git collaboration.
-- System integration.
-- Technical documentation.
+### 6. Run the Streamlit Dashboard
 
----
+```bash
+streamlit run dashboard/app.py
+```
 
-# 11. Project Completion Checklist
+Dashboard:
 
-## Computer Vision
-- [ ] Image processing completed.
-- [ ] License plate detection completed.
-- [ ] OCR integration completed.
-- [ ] Validation completed.
-- [ ] Model evaluation completed.
-
-## Backend
-- [ ] Database completed.
-- [ ] FastAPI completed.
-- [ ] Vehicle APIs completed.
-- [ ] Gate APIs completed.
-- [ ] Shipment APIs completed.
-- [ ] Yard APIs completed.
-
-## Frontend
-- [ ] Dashboard completed.
-- [ ] Gate capture interface completed.
-- [ ] Backend integration completed.
-
-## Final Delivery
-- [ ] All tests passed.
-- [ ] Documentation completed.
-- [ ] Screenshots added.
-- [ ] GitHub repository updated.
-- [ ] Project demonstration recorded.
+```text
+http://localhost:8501
+```
 
 ---
 
-## Final Goal
+## Testing
 
-Build a working AI-powered yard gate automation prototype
-that demonstrates how Computer Vision, OCR, backend APIs,
-and database systems can solve real-world logistics problems.
+SmartGate includes automated tests for the number plate validation and backend API functionality.
 
-**Project Name:** SmartGate
-**Category:** AI / Computer Vision / Backend Development
+### Number Plate Validation Tests
 
+```bash
+pytest tests/test_plate_validation.py -v
+```
 
+**Result:** 23 tests passed.
 
-ADDITIONAL IMPROVEMENT 
+### Backend API Tests
 
-develop front end with html,css,Js
-deploye it in cloude flare
-Integrate to real world
-demonstrate in live with a mobile camara for real time detection 
-need to add new model for truck detection to take images 
-take 5 images of truck and predict its lisence plate 
+```bash
+pytest tests/test_api.py -v
+```
 
-Final data flow in real world
+**Result:** 16 tests passed.
 
-mobile camera take a video live 
-Yolo detect truck x
-capture truck x images of 5 in diff frames 
-detect number plate
-check db for permmision and gate open
-store the entry time and truck details
-same for exit stores the exit time and details
+---
 
-Admins can add register trucks and get real time monitoring
+## Deployment Status
+
+The project currently runs locally.
+
+The public cloud deployment is planned using the following architecture:
+
+| Component | Planned Service |
+|---|---|
+| Public Dashboard | Streamlit Community Cloud |
+| Alternative Frontend Hosting | Cloudflare Pages |
+| Cloud Backend | Cloudflare Workers |
+| Cloud Database | Cloudflare D1 |
+| Browser AI Inference | ONNX Runtime Web + WebGPU |
+| AI Development and Testing | Local Laptop |
+
+The Cloudflare architecture is being explored for browser-side AI processing, where supported devices can use their own GPU through WebGPU with CPU fallback.
+
+The live camera and dual-camera processing workflow is still experimental.
+
+---
+
+## Future Enhancements
+
+- Complete live entry and exit camera integration.
+- Vehicle tracking to avoid duplicate detections.
+- Automatic selection of the clearest vehicle image.
+- Improve OCR accuracy under different lighting conditions.
+- Integrate automated entry and exit event processing.
+- Add secure cloud database integration.
+- Implement role-based administrator access.
+- Deploy the public dashboard.
+- Add real-time dashboard updates.
+- Integrate physical gate control and safety mechanisms in a future version.
+
+---
+
+## Project Objectives
+
+- Reduce manual vehicle registration and verification.
+- Automate vehicle number plate identification.
+- Improve gate entry and exit monitoring.
+- Maintain accurate vehicle movement records.
+- Improve yard visibility and slot utilization.
+- Demonstrate the practical application of Computer Vision and AI in logistics operations.
+
+---
+
+## Developer
+
+**Dheepesh N**
+
+B.Tech – Artificial Intelligence and Machine Learning
+
+GitHub: [Dheepesh-N](https://github.com/Dheepesh-N)
+
+Project Repository: [Smart_Gate_Yard_Management_System](https://github.com/Dheepesh-N/Smart_Gate_Yard_Management_System)
+
+---
+
+*SmartGate – Making vehicle entry, exit, and yard management smarter through AI and automation.*
